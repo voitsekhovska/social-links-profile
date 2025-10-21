@@ -1,0 +1,84 @@
+@font-face {
+  font-family: Inter;
+  src: url(./assets/fonts/Inter-VariableFont_slnt,wght.ttf);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green: hsl(75, 94%, 57%);
+  --white: hsl(0, 0%, 100%);
+  --grey700: hsl(0, 0%, 20%);
+  --grey800: hsl(0, 0%, 12%);
+  --grey900: hsl(0, 0%, 8%);
+}
+
+body {
+  font-family: Inter;
+  font-size: 14px;
+  background-color: var(--grey900);
+  color: var(--white);
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+}
+
+.card {
+  width: 350px;
+  max-width: 90vw;
+  background-color: var(--grey800);
+  padding: 30px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.info {
+  width: 100%;
+  display: grid;
+  gap: 15px;
+  text-align: center;
+  justify-items: center;
+}
+
+.avatar-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.links {
+  list-style: none;
+  width: 100%;
+  margin-top: 20px;
+}
+.links li {
+  cursor: pointer;
+  background-color: var(--grey700);
+  text-align: center;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+.links a {
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 400;
+  letter-spacing: 1px;
+}
