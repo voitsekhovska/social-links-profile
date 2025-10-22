@@ -1,6 +1,12 @@
 @font-face {
   font-family: Inter;
-  src: url(./assets/fonts/Inter-VariableFont_slnt,wght.ttf);
+  src: url(./assets/fonts/Inter-VariableFont_slntwght.ttf);
+}
+
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
 * {
@@ -15,6 +21,11 @@
   --grey700: hsl(0, 0%, 20%);
   --grey800: hsl(0, 0%, 12%);
   --grey900: hsl(0, 0%, 8%);
+
+  --first: #bef2ff;
+  --second: #1bf5af;
+  --third: #4f7097;
+  --fourth: #93a7d1;
 }
 
 body {
@@ -36,6 +47,34 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
+  position: relative;
+}
+
+.card::after,
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  background: conic-gradient(
+    from var(--gradient-angle),
+    var(--first),
+    var(--second),
+    var(--third),
+    var(--fourth)
+  );
+  border-radius: inherit;
+  animation: rotation 15s linear infinite;
+}
+.card::after {
+  filter: blur(15px);
+  opacity: 0.6;
+}
+
+@keyframes rotation {
+  100% {
+    --gradient-angle: 360deg;
+  }
 }
 
 .info {
@@ -75,10 +114,23 @@ h2 {
   padding: 12px 15px;
   margin-bottom: 15px;
   border-radius: 10px;
+  transition: all 0.3s ease-in-out;
+}
+.links li:hover {
+  background-color: var(--green);
+  transform: scale(1.03);
+}
+.links li:active {
+  transform: scale(0.98);
+}
+.links li:hover a {
+  color: var(--grey900);
+  font-weight: 600;
 }
 .links a {
   text-decoration: none;
   color: var(--white);
   font-weight: 400;
   letter-spacing: 1px;
+  transition: color 0.2s ease-in-out;
 }
