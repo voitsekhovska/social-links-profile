@@ -27,7 +27,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
+- Solution URL: [https://www.frontendmentor.io/solutions/social-links-profile](https://www.frontendmentor.io/solutions/social-links-profile-h8i4S8a6cq)
 - Live Site URL: [https://voitsekhovska.github.io/social-links-profile](https://voitsekhovska.github.io/social-links-profile/)
 
 ## My process
