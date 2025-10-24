@@ -3,6 +3,7 @@
   src: url(./assets/fonts/Inter-VariableFont_slntwght.ttf);
 }
 
+/*feature from the CSS Properties and Values API (CSS Houdini) */
 @property --gradient-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -22,6 +23,7 @@
   --grey800: hsl(0, 0%, 12%);
   --grey900: hsl(0, 0%, 8%);
 
+  /* colors for animation */
   --first: #bef2ff;
   --second: #1bf5af;
   --third: #4f7097;
@@ -43,6 +45,7 @@ body {
   max-width: 90vw;
   background-color: var(--grey800);
   padding: 30px;
+  margin: 0 15px;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -68,7 +71,7 @@ body {
 }
 .card::after {
   filter: blur(15px);
-  opacity: 0.6;
+  opacity: 0.5;
 }
 
 @keyframes rotation {
@@ -103,34 +106,44 @@ h2 {
 }
 
 .links {
-  list-style: none;
   width: 100%;
   margin-top: 20px;
 }
-.links li {
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  width: 100%;
   cursor: pointer;
   background-color: var(--grey700);
+  color: var(--white);
+  border: 1px solid var(--grey700);
+  font-weight: 400;
+  letter-spacing: 1px;
   text-align: center;
   padding: 12px 15px;
   margin-bottom: 15px;
   border-radius: 10px;
   transition: all 0.3s ease-in-out;
 }
-.links li:hover {
+.btn:hover {
   background-color: var(--green);
   transform: scale(1.03);
-}
-.links li:active {
-  transform: scale(0.98);
-}
-.links li:hover a {
   color: var(--grey900);
   font-weight: 600;
 }
-.links a {
-  text-decoration: none;
-  color: var(--white);
-  font-weight: 400;
-  letter-spacing: 1px;
-  transition: color 0.2s ease-in-out;
+.btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 350px) {
+  .card {
+    padding: 20px;
+  }
+  .avatar-image {
+    width: 100px;
+    height: 100px;
+  }
+  h1 {
+    font-size: 18px;
+  }
 }
